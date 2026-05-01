@@ -1,0 +1,188 @@
+
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conversor de Temperatura</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #00c6ff, #0072ff);
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  padding: 40px;
+  border-radius: 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  width: 380px;
+  color: white;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+h1 {
+  margin-bottom: 25px;
+  font-size: 2rem;
+}
+
+.input-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 15px;
+  background: white;
+  color: #0072ff;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #f1f1f1;
+}
+
+.resultado {
+  margin-top: 25px;
+  padding: 15px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 15px;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.erro {
+  margin-top: 15px;
+  color: #ffd6d6;
+  font-weight: bold;
+}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🌡 Conversor</h1><div class="input-group">
+  <label for="temperatura">Temperatura:</label>
+  <input type="number" id="temperatura" placeholder="Digite o valor">
+</div>
+
+<div class="input-group">
+  <label for="origem">De:</label>
+  <select id="origem">
+    <option value="celsius">Celsius (°C)</option>
+    <option value="fahrenheit">Fahrenheit (°F)</option>
+    <option value="kelvin">Kelvin (K)</option>
+  </select>
+</div>
+
+<div class="input-group">
+  <label for="destino">Para:</label>
+  <select id="destino">
+    <option value="celsius">Celsius (°C)</option>
+    <option value="fahrenheit">Fahrenheit (°F)</option>
+    <option value="kelvin">Kelvin (K)</option>
+  </select>
+</div>
+
+<button onclick="converterTemperatura()">Converter</button>
+
+<div class="resultado" id="resultado">Resultado aparecerá aqui</div>
+<div class="erro" id="erro"></div>
+
+  </div>  <script>
+    function converterTemperatura() {
+      const valor = parseFloat(document.getElementById('temperatura').value);
+      const origem = document.getElementById('origem').value;
+      const destino = document.getElementById('destino').value;
+      const resultado = document.getElementById('resultado');
+      const erro = document.getElementById('erro');
+
+      resultado.innerHTML = 'Resultado aparecerá aqui';
+      erro.innerHTML = '';
+
+      if (isNaN(valor)) {
+        erro.innerHTML = 'Digite uma temperatura válida.';
+        return;
+      }
+
+      const limites = {
+        celsius: -273.15,
+        fahrenheit: -459.67,
+        kelvin: 0
+      };
+
+      if (valor < limites[origem]) {
+        erro.innerHTML = `Valor abaixo do mínimo permitido para ${origem}.`;
+        return;
+      }
+
+      let celsius;
+
+      switch (origem) {
+        case 'celsius':
+          celsius = valor;
+          break;
+        case 'fahrenheit':
+          celsius = (valor - 32) * 5/9;
+          break;
+        case 'kelvin':
+          celsius = valor - 273.15;
+          break;
+      }
+
+      let convertido;
+
+      switch (destino) {
+        case 'celsius':
+          convertido = celsius;
+          break;
+        case 'fahrenheit':
+          convertido = (celsius * 9/5) + 32;
+          break;
+        case 'kelvin':
+          convertido = celsius + 273.15;
+          break;
+      }
+
+      const simbolos = {
+        celsius: '°C',
+        fahrenheit: '°F',
+        kelvin: 'K'
+      };
+
+      resultado.innerHTML = `${valor} ${simbolos[origem]} = <br>${convertido.toFixed(2)} ${simbolos[destino]}`;
+    }
+  </script></body>
+</html>
